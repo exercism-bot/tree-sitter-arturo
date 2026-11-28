@@ -1,0 +1,130 @@
+==================
+Double-quoted strings
+==================
+
+print "One for you, one for me.\n"
+
+---
+
+(source_file
+  (identifier)
+  (string))
+
+==================
+Template strings
+==================
+
+~"|hh|:|mm|"
+~"I know an old lady who swallowed a |animals\[verse]|."
+~"debug |to :integer v|*|(express inc i)|"
+
+---
+
+(source_file
+  (template_string
+    (interpolation
+      (identifier))
+    (string_content)
+    (interpolation
+      (identifier)))
+  (template_string
+    (string_content)
+    (interpolation
+      (path
+        (identifier)
+        (block
+          (identifier))))
+    (string_content))
+  (template_string
+    (string_content)
+    (interpolation
+      (identifier)
+      (type)
+      (identifier))
+    (string_content)
+    (interpolation
+      (inline
+        (identifier)
+        (identifier)
+        (identifier)))))
+
+==================
+Curly-brace strings
+==================
+
+x: {
+    nested {braces} here
+}
+y: {:verbatim:}
+
+---
+
+(source_file
+  (label
+    (identifier))
+  (string)
+  (label
+    (identifier))
+  (string))
+
+==================
+Regular expressions
+==================
+
+replace s {/[() .+-]/} ""
+match.capture s {/^1?([2-9]\d\d[2-9]\d\d\d{4})$/}
+match s {/a/i}
+
+---
+
+(source_file
+  (identifier)
+  (identifier)
+  (regex)
+  (string)
+  (identifier)
+  (attribute)
+  (identifier)
+  (regex)
+  (identifier)
+  (identifier)
+  (regex))
+
+==================
+Guillemet strings
+==================
+
+x: « to the end of the line
+y: 1
+
+---
+
+(source_file
+  (label
+    (identifier))
+  (string)
+  (label
+    (identifier))
+  (integer))
+
+==================
+Dictionary keys as strings
+==================
+
+brackets: #[ ")":"(" "]":"[" "}":"{" ]
+
+---
+
+(source_file
+  (label
+    (identifier))
+  (dictionary
+    (label
+      (string))
+    (string)
+    (label
+      (string))
+    (string)
+    (label
+      (string))
+    (string)))

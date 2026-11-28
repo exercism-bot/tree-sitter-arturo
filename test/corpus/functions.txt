@@ -1,0 +1,167 @@
+==================
+Function with a block body
+==================
+
+isLeap?: function [year][
+    and? (zero? mod year 4) or? (not? zero? mod year 100) (zero? mod year 400)
+]
+
+---
+
+(source_file
+  (label
+    (identifier))
+  (function_definition
+    (parameters
+      (parameter
+        (identifier)))
+    (block
+      (identifier)
+      (inline
+        (identifier)
+        (identifier)
+        (identifier)
+        (integer))
+      (identifier)
+      (inline
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (integer))
+      (inline
+        (identifier)
+        (identifier)
+        (identifier)
+        (integer)))))
+
+==================
+Function with typed parameters
+==================
+
+twoFer: function [name :string :null][
+    "One for you"
+]
+
+---
+
+(source_file
+  (label
+    (identifier))
+  (function_definition
+    (parameters
+      (parameter
+        (identifier)
+        (type)
+        (type)))
+    (block
+      (string))))
+
+==================
+Function with an arrow body
+==================
+
+square: function [x] -> x * x
+
+---
+
+(source_file
+  (label
+    (identifier))
+  (function_definition
+    (parameters
+      (parameter
+        (identifier))))
+  (symbol)
+  (identifier)
+  (symbol)
+  (identifier))
+
+==================
+Shorthand functions
+==================
+
+score: $ => [& * 2]
+double: $[x][x * 2]
+silent?: $ => empty?
+toInts: function => [to :integer &]
+
+---
+
+(source_file
+  (label
+    (identifier))
+  (symbol)
+  (symbol)
+  (block
+    (symbol)
+    (symbol)
+    (integer))
+  (label
+    (identifier))
+  (function_definition
+    (parameters
+      (parameter
+        (identifier)))
+    (block
+      (identifier)
+      (symbol)
+      (integer)))
+  (label
+    (identifier))
+  (symbol)
+  (symbol)
+  (identifier)
+  (label
+    (identifier))
+  (identifier)
+  (symbol)
+  (block
+    (identifier)
+    (type)
+    (symbol)))
+
+==================
+Custom types with methods
+==================
+
+define :robot [
+    init: constructor [x :integer y :integer direction :string]
+
+    turnLeft: method [] [
+        this\direction: directions\[newIndex]
+    ]
+]
+
+---
+
+(source_file
+  (identifier)
+  (type)
+  (block
+    (label
+      (identifier))
+    (function_definition
+      (parameters
+        (parameter
+          (identifier)
+          (type))
+        (parameter
+          (identifier)
+          (type))
+        (parameter
+          (identifier)
+          (type))))
+    (label
+      (identifier))
+    (function_definition
+      (parameters)
+      (block
+        (path_label
+          (path
+            (identifier)
+            (identifier)))
+        (path
+          (identifier)
+          (block
+            (identifier)))))))

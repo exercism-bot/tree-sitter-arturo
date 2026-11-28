@@ -1,0 +1,64 @@
+==================
+Paths
+==================
+
+this\x
+steps\[this\direction]
+strings\0
+\hour
+
+---
+
+(source_file
+  (path
+    (identifier)
+    (identifier))
+  (path
+    (identifier)
+    (block
+      (path
+        (identifier)
+        (identifier))))
+  (path
+    (identifier)
+    (integer))
+  (path
+    (identifier)))
+
+==================
+Path labels
+==================
+
+this\x: add this\x 1
+\minute: 0
+
+---
+
+(source_file
+  (path_label
+    (path
+      (identifier)
+      (identifier)))
+  (identifier)
+  (path
+    (identifier)
+    (identifier))
+  (integer)
+  (path_label
+    (path
+      (identifier)))
+  (integer))
+
+==================
+Path literals
+==================
+
+dec 'this\hour
+
+---
+
+(source_file
+  (identifier)
+  (path_literal
+    (identifier)
+    (identifier)))

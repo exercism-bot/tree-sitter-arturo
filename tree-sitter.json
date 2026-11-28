@@ -1,0 +1,39 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "arturo",
+      "camelcase": "Arturo",
+      "title": "Arturo",
+      "scope": "source.arturo",
+      "file-types": [
+        "art"
+      ],
+      "injection-regex": "^arturo$",
+      "class-name": "TreeSitterArturo",
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for Arturo, used by Exercism's representer",
+    "authors": [
+      {
+        "name": "Exercism"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/exercism/tree-sitter-arturo"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true
+  }
+}

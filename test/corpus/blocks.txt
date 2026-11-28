@@ -1,0 +1,126 @@
+==================
+Blocks, inline blocks and dictionaries
+==================
+
+steps: #[
+    north: @[0 1]
+]
+newIndex: mod (add currentIndex 3) 4
+
+---
+
+(source_file
+  (label
+    (identifier))
+  (dictionary
+    (label
+      (identifier))
+    (symbol)
+    (block
+      (integer)
+      (integer)))
+  (label
+    (identifier))
+  (identifier)
+  (inline
+    (identifier)
+    (identifier)
+    (integer))
+  (integer))
+
+==================
+Control flow
+==================
+
+loop commands 'command [
+    case command [
+        'L'-> this\turnLeft
+        'A' -> this\advance
+    ]
+]
+switch name=""  -> twoFer "you"
+                -> "One for " ++ name
+
+---
+
+(source_file
+  (identifier)
+  (identifier)
+  (literal
+    (identifier))
+  (block
+    (identifier)
+    (identifier)
+    (block
+      (char)
+      (symbol)
+      (path
+        (identifier)
+        (identifier))
+      (char)
+      (symbol)
+      (path
+        (identifier)
+        (identifier))))
+  (identifier)
+  (identifier)
+  (symbol)
+  (string)
+  (symbol)
+  (identifier)
+  (string)
+  (symbol)
+  (string)
+  (symbol)
+  (identifier))
+
+==================
+Pipes
+==================
+
+range 1 n | map => square | sum
+
+---
+
+(source_file
+  (identifier)
+  (integer)
+  (identifier)
+  (symbol)
+  (identifier)
+  (symbol)
+  (identifier)
+  (symbol)
+  (identifier))
+
+==================
+Symbols
+==================
+
+x: 0..10
+y: a ∈ b
+z: \ x
+w: x // 2
+
+---
+
+(source_file
+  (label
+    (identifier))
+  (integer)
+  (symbol)
+  (integer)
+  (label
+    (identifier))
+  (identifier)
+  (symbol)
+  (identifier)
+  (label
+    (identifier))
+  (symbol)
+  (identifier)
+  (label
+    (identifier))
+  (identifier)
+  (symbol)
+  (integer))

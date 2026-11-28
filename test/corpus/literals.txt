@@ -1,0 +1,147 @@
+==================
+Numbers
+==================
+
+a: 42
+b: 3.14
+c: 1.5e10
+d: 0xFF
+e: 3:4
+f: 1.2.3
+g: 10`m
+h: 0.2408467`earthYear
+
+---
+
+(source_file
+  (label
+    (identifier))
+  (integer)
+  (label
+    (identifier))
+  (floating)
+  (label
+    (identifier))
+  (floating)
+  (label
+    (identifier))
+  (integer)
+  (label
+    (identifier))
+  (rational)
+  (label
+    (identifier))
+  (version)
+  (label
+    (identifier))
+  (quantity)
+  (label
+    (identifier))
+  (quantity))
+
+==================
+Characters and colours
+==================
+
+remove [' ', '.', ',']
+'\n'
+'\''
+#red
+
+---
+
+(source_file
+  (identifier)
+  (block
+    (char)
+    (char)
+    (char))
+  (char)
+  (char)
+  (color))
+
+==================
+Literals, types and attributes
+==================
+
+inc 'x
+pad.with:'0' to :string x 2
+split.every: 5 s
+'+
+
+---
+
+(source_file
+  (identifier)
+  (literal
+    (identifier))
+  (identifier)
+  (attribute_label)
+  (char)
+  (identifier)
+  (type)
+  (identifier)
+  (integer)
+  (identifier)
+  (attribute_label)
+  (integer)
+  (identifier)
+  (symbol_literal))
+
+==================
+Units
+==================
+
+to :clock [this\hour --> `hr, time --> `min]
+
+---
+
+(source_file
+  (identifier)
+  (type)
+  (block
+    (path
+      (identifier)
+      (identifier))
+    (symbol)
+    (unit)
+    (identifier)
+    (symbol)
+    (unit)))
+
+==================
+Booleans and null
+==================
+
+if true -> return null
+false
+
+---
+
+(source_file
+  (identifier)
+  (true)
+  (symbol)
+  (identifier)
+  (null)
+  (false))
+
+==================
+Comments
+==================
+
+#!/usr/bin/env arturo
+; a comment
+;; a doc comment
+x: 1 ; after a value
+
+---
+
+(source_file
+  (comment)
+  (comment)
+  (comment)
+  (label
+    (identifier))
+  (integer)
+  (comment))
